@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Materials</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .navbar{
+
+            background:#2563eb;
+            color:white;
+            padding:18px 30px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+        }
+
+        .navbar a{
+
+            color:white;
+            text-decoration:none;
+            background:#dc2626;
+            padding:10px 15px;
+            border-radius:8px;
+
+        }
+
+        .container{
+
+            width:90%;
+            max-width:900px;
+            margin:30px auto;
+
+        }
+
+        .card{
+
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+        }
+
+        h2{
+
+            margin-bottom:20px;
+            color:#2563eb;
+
+        }
+
+        input{
+
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:6px;
+
+        }
+
+        button{
+
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:8px;
+            cursor:pointer;
+
+        }
+
+        table{
+
+            width:100%;
+            margin-top:30px;
+            border-collapse:collapse;
+            background:white;
+
+        }
+
+        table th{
+
+            background:#2563eb;
+            color:white;
+            padding:12px;
+
+        }
+
+        table td{
+
+            padding:12px;
+            text-align:center;
+            border:1px solid #ddd;
+
+        }
+
+        .delete{
+
+            background:red;
+            color:white;
+            padding:8px 12px;
+            text-decoration:none;
+            border-radius:5px;
+
+        }
+
+        .back{
+
+            display:inline-block;
+            margin-top:20px;
+            background:green;
+            color:white;
+            text-decoration:none;
+            padding:10px 15px;
+            border-radius:8px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>📚 Study Materials</h2>
+
+    <a href="/logout">Logout</a>
+
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Add Study Material</h2>
+
+        <form action="/add_material" method="POST">
+
+            <input
+                type="text"
+                name="subject"
+                placeholder="Subject Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Material Title"
+                required
+            >
+
+            <input
+                type="text"
+                name="resource"
+                placeholder="Resource Link or Notes"
+                required
+            >
+
+            <button type="submit">
+
+                Add Material
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    <h2 style="margin-top:35px;">Saved Study Materials</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Subject</th>
+
+            <th>Title</th>
+
+            <th>Resource</th>
+
+            <th>Action</th>
+
+        </tr>
+
+        {% for material in materials %}
+
+        <tr>
+
+            <td>{{ material.subject }}</td>
+
+            <td>{{ material.title }}</td>
+
+            <td>{{ material.resource }}</td>
+
+            <td>
+
+                <a
+                    class="delete"
+                    href="/delete_material/{{ material.id }}"
+                >
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="4">
+
+                No study materials added yet.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a
+        class="back"
+        href="/dashboard"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Productivity Hub</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2><i class="fas fa-graduation-cap"></i> Student Productivity Hub</h2>
+
+<div>
+
+<a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+
+<a href="/profile"><i class="fas fa-user"></i> Profile</a>
+
+<a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<h2 style="margin-bottom:20px;">
+Welcome,
+<b>{{ user_name }}</b> 👋
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Tasks</h3>
+
+<h1>{{ total_tasks }}</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Completed</h3>
+
+<h1>{{ completed_tasks }}</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Pending</h3>
+
+<h1>{{ pending_tasks }}</h1>
+
+</div>
+
+</div>
+
+<h2 style="margin-bottom:15px;">Modules</h2>
+
+<a class="btn" href="/add_task">
+<i class="fas fa-plus-circle"></i>
+Add Task
+</a>
+
+<a class="btn" href="/study_materials">
+<i class="fas fa-book"></i>
+Study Materials
+</a>
+
+<a class="btn" href="/study_tracker">
+<i class="fas fa-clock"></i>
+Study Tracker
+</a>
+
+<a class="btn" href="/assignments">
+<i class="fas fa-file-alt"></i>
+Assignments
+</a>
+
+<a class="btn" href="/attendance">
+<i class="fas fa-user-check"></i>
+Attendance
+</a>
+
+<a class="btn" href="/timetable">
+<i class="fas fa-calendar-alt"></i>
+Timetable
+</a>
+
+<a class="btn" href="/analytics">
+<i class="fas fa-chart-bar"></i>
+Analytics
+</a>
+
+<a class="btn" href="/pomodoro">
+<i class="fas fa-stopwatch"></i>
+Pomodoro
+</a>
+
+<h2 style="margin-top:35px;">Your Tasks</h2>
+
+<table>
+
+<tr>
+
+<th>Title</th>
+
+<th>Description</th>
+
+<th>Priority</th>
+
+<th>Due Date</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>{{ task.title }}</td>
+
+<td>{{ task.description }}</td>
+
+<td>{{ task.priority }}</td>
+
+<td>{{ task.due_date }}</td>
+
+<td>{{ task.status }}</td>
+
+<td>
+
+{% if task.status!="Completed" %}
+
+<a class="btn"
+href="/complete/{{task.id}}">
+
+Complete
+
+</a>
+
+{% endif %}
+
+<a class="btn"
+href="/delete/{{task.id}}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="chart">
+
+<canvas id="taskChart"></canvas>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Student Productivity Hub
+
+</footer>
+
+<script>
+
+const ctx=document.getElementById('taskChart');
+
+new Chart(ctx,{
+
+type:'doughnut',
+
+data:{
+
+labels:['Completed','Pending'],
+
+datasets:[{
+
+data:[
+{{completed_tasks}},
+{{pending_tasks}}
+]
+
+}]
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

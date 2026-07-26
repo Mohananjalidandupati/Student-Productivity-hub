@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+.navbar{
+    background:#2563eb;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container{
+    width:60%;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px;
+    width:100%;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    background:#16a34a;
+    color:white;
+    padding:10px 15px;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>👤 Student Profile</h2>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<form action="/profile" method="POST">
+
+<label>Name</label>
+
+<input
+type="text"
+name="name"
+value="{{ profile.name if profile else '' }}"
+required>
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+value="{{ profile.email if profile else '' }}"
+readonly>
+
+<label>Branch</label>
+
+<input
+type="text"
+name="branch"
+value="{{ profile.branch if profile else '' }}">
+
+<label>Year</label>
+
+<input
+type="text"
+name="year"
+value="{{ profile.year if profile else '' }}">
+
+<label>Roll Number</label>
+
+<input
+type="text"
+name="roll_no"
+value="{{ profile.roll_no if profile else '' }}">
+
+<label>Phone Number</label>
+
+<input
+type="text"
+name="phone"
+value="{{ profile.phone if profile else '' }}">
+
+<button type="submit">
+
+Update Profile
+
+</button>
+
+</form>
+
+<a href="/dashboard" class="back">
+
+⬅ Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

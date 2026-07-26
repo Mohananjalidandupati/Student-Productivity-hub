@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Assignment Tracker</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.navbar{
+    background:#2563eb;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px;
+    width:100%;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:30px;
+    background:white;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+a{
+    text-decoration:none;
+}
+
+.delete{
+    background:red;
+    color:white;
+    padding:7px 12px;
+    border-radius:5px;
+}
+
+.complete{
+    background:green;
+    color:white;
+    padding:7px 12px;
+    border-radius:5px;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    padding:10px 15px;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>📝 Assignment Tracker</h2>
+
+<a href="/dashboard" style="color:white;">Dashboard</a>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<form action="/add_assignment" method="POST">
+
+<input
+type="text"
+name="subject"
+placeholder="Subject"
+required>
+
+<input
+type="text"
+name="title"
+placeholder="Assignment Title"
+required>
+
+<input
+type="date"
+name="due_date"
+required>
+
+<button type="submit">
+
+Add Assignment
+
+</button>
+
+</form>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>Subject</th>
+
+<th>Assignment</th>
+
+<th>Due Date</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+{% for assignment in assignments %}
+
+<tr>
+
+<td>{{ assignment.subject }}</td>
+
+<td>{{ assignment.title }}</td>
+
+<td>{{ assignment.due_date }}</td>
+
+<td>{{ assignment.status }}</td>
+
+<td>
+
+<a
+class="complete"
+href="/complete_assignment/{{ assignment.id }}">
+
+Complete
+
+</a>
+
+&nbsp;
+
+<a
+class="delete"
+href="/delete_assignment/{{ assignment.id }}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% else %}
+
+<tr>
+
+<td colspan="5">
+
+No Assignments Added
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a
+class="back"
+href="/dashboard">
+
+⬅ Back to Dashboard
+
+</a>
+
+</div>
+
+</body>
+
+</html>

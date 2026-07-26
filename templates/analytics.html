@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+.navbar{
+    background:#2563eb;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:30px auto;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.card h1{
+    color:#2563eb;
+}
+
+.chart{
+    margin-top:40px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    background:green;
+    color:white;
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>📈 Analytics Dashboard</h2>
+
+<a href="/dashboard" style="color:white;">Dashboard</a>
+
+</div>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Tasks</h3>
+<h1>{{ total_tasks }}</h1>
+</div>
+
+<div class="card">
+<h3>Completed</h3>
+<h1>{{ completed_tasks }}</h1>
+</div>
+
+<div class="card">
+<h3>Pending</h3>
+<h1>{{ pending_tasks }}</h1>
+</div>
+
+<div class="card">
+<h3>Study Hours</h3>
+<h1>{{ study_hours }}</h1>
+</div>
+
+</div>
+
+<div class="chart">
+
+<canvas id="analyticsChart"></canvas>
+
+</div>
+
+<a class="back" href="/dashboard">
+
+⬅ Back to Dashboard
+
+</a>
+
+</div>
+
+<script>
+
+const ctx=document.getElementById('analyticsChart');
+
+new Chart(ctx,{
+
+type:'bar',
+
+data:{
+
+labels:[
+'Completed',
+'Pending',
+'Study Hours'
+],
+
+datasets:[{
+
+label:'Student Productivity',
+
+data:[
+{{completed_tasks}},
+{{pending_tasks}},
+{{study_hours}}
+]
+
+}]
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

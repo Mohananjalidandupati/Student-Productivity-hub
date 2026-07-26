@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Task - Student Productivity Hub</title>
+
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+
+        }
+
+
+        .container {
+
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px #ccc;
+
+        }
+
+
+        h2 {
+
+            text-align: center;
+            color: #2563eb;
+
+        }
+
+
+        input, textarea, select {
+
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+
+        }
+
+
+        textarea {
+
+            height: 80px;
+
+        }
+
+
+        button {
+
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+
+        }
+
+
+        button:hover {
+
+            background: #1d4ed8;
+
+        }
+
+
+        a {
+
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Add New Task</h2>
+
+
+
+<form method="POST">
+
+
+<label>Task Title</label>
+
+<input 
+type="text" 
+name="title" 
+placeholder="Enter task title"
+required>
+
+
+
+<label>Description</label>
+
+<textarea 
+name="description"
+placeholder="Enter task description">
+</textarea>
+
+
+
+
+<label>Priority</label>
+
+<select name="priority">
+
+<option value="High">
+High
+</option>
+
+<option value="Medium" selected>
+Medium
+</option>
+
+<option value="Low">
+Low
+</option>
+
+</select>
+
+
+
+
+<label>Due Date</label>
+
+<input 
+type="date" 
+name="due_date"
+required>
+
+
+
+<button type="submit">
+Add Task
+</button>
+
+
+</form>
+
+
+
+<a href="/dashboard">
+← Back to Dashboard
+</a>
+
+
+
+</div>
+
+
+</body>
+
+</html>

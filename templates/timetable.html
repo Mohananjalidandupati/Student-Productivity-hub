@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Timetable</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+.navbar{
+    background:#2563eb;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+select,input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    margin-top:25px;
+    border-collapse:collapse;
+    background:white;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.delete{
+    background:red;
+    color:white;
+    padding:8px 12px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    background:green;
+    color:white;
+    padding:10px 15px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>📅 Student Timetable</h2>
+
+<a href="/dashboard" style="color:white;">Dashboard</a>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<form action="/add_timetable" method="POST">
+
+<select name="day" required>
+
+<option value="">Select Day</option>
+
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+
+</select>
+
+<input
+type="text"
+name="subject"
+placeholder="Subject"
+required>
+
+<input
+type="text"
+name="time"
+placeholder="Time (9:00 AM - 10:00 AM)"
+required>
+
+<input
+type="text"
+name="faculty"
+placeholder="Faculty Name">
+
+<input
+type="text"
+name="room"
+placeholder="Room Number">
+
+<button type="submit">
+
+Add Timetable
+
+</button>
+
+</form>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>Day</th>
+<th>Subject</th>
+<th>Time</th>
+<th>Faculty</th>
+<th>Room</th>
+<th>Action</th>
+
+</tr>
+
+{% for row in timetable %}
+
+<tr>
+
+<td>{{ row.day }}</td>
+<td>{{ row.subject }}</td>
+<td>{{ row.time }}</td>
+<td>{{ row.faculty }}</td>
+<td>{{ row.room }}</td>
+
+<td>
+
+<a
+class="delete"
+href="/delete_timetable/{{ row.id }}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% else %}
+
+<tr>
+
+<td colspan="6">
+
+No Timetable Added
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a
+class="back"
+href="/dashboard">
+
+⬅ Back to Dashboard
+
+</a>
+
+</div>
+
+</body>
+
+</html>
