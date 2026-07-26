@@ -3,13 +3,9 @@
 A modern Flask-based web application that helps students organize their academic life in one place.
 
 ✍🏼Project Description
-
-SmartFinanceTracker is a web-based personal productivity and finance management application developed using Python Flask. The main objective of this project is to help users efficiently manage their daily tasks, track expenses, monitor financial activities, and improve productivity through an interactive dashboard.
-
-The application provides a user-friendly interface where users can securely register, log in, manage their personal tasks, record expenses, and view their financial information through graphical representations. It also includes a Pomodoro timer feature to help users improve focus and time management.
-
-The system uses SQLite as the database to store user information, tasks, and financial records securely. The dashboard provides a clear overview of user activities, helping users make better decisions regarding their time and money management.
-
+Here is a neat project description for Student Productivity Hub is a web-based application designed to help students manage their academic activities, tasks, and personal productivity efficiently.
+The system provides features like task management, study planning, progress tracking, and productivity tools through an interactive dashboard.
+It helps students organize their schedules, improve time management, and enhance learning efficiency using a user-friendly interface.
 
  🚀 Features
 
@@ -97,8 +93,9 @@ http://127.0.0.1:5000
 ---
 
 Objective
-
-The main objective of SmartFinanceTracker is to combine financial management and productivity tools into a single platform, allowing users to organize their tasks, track expenses, and maintain better control over their daily activities.
+The main objective of Student Productivity Hub is to provide students with a centralized platform to manage their academic tasks, organize study schedules, and improve productivity.
+The system aims to help students track their progress, manage time effectively, and maintain better focus through productivity tools and an interactive dashboard.
+It is designed to simplify academic planning and encourage efficient learning habits among students.
 
 
 👩‍💻 Developed By:
